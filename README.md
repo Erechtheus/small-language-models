@@ -101,3 +101,15 @@ the prompted models. The fine-tuned model no longer needs the label list in the 
 
 * Notebook: `notebooks/07_banking77_finetuning.ipynb`
 * Script: `uv run --group finetune python scripts/finetune_banking77.py --train-per-class 0 1 5 10 25 50 all --epochs 3 --save-adapter`
+
+### 8. Decision models
+
+Decision models return a probability for every option in one forward pass instead of generating text. `d1-omni:600m` and
+`d1:3b` (Ollama) and Jev-Style-0.8B (fine-tuned from Qwen3.5-0.8B) compared with the Qwen ladder: accuracy, latency and quality of
+the probabilities (ECE, Brier, AUROC, share of queries that can be answered at 90% accuracy).
+
+* Notebook: `notebooks/08_banking77_decision_models.ipynb`
+* Script: `uv run python scripts/run_decision_models.py --experiment {test,train,latency}`
+* Jev-Style needs its own environment and a running server: `pip install "jev-style[torch]" flash-linear-attention`, then
+  `jev-style serve`
+* LLM probabilities: `uv run python scripts/run_calibration.py --signal label_prob --models qwen3.5:0.8b qwen3.5:2b qwen3.5:4b`
